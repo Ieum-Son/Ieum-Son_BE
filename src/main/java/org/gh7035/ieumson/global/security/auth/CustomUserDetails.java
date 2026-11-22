@@ -1,6 +1,6 @@
 package org.gh7035.ieumson.global.security.auth;
 
-import org.gh7035.ieumson.domain.member.domain.Member;
+import org.gh7035.ieumson.domain.member.model.Member;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -21,7 +21,7 @@ public record CustomUserDetails(Member member) implements UserDetails {
 
     @Override
     public String getUsername() {
-        return member.getEmail();
+        return member.getLoginId();
     }
 
     @Override
