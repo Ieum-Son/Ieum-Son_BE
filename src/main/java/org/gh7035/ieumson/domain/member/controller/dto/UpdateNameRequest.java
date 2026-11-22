@@ -1,4 +1,4 @@
-package org.gh7035.ieumson.domain.member.presentation.dto.request;
+package org.gh7035.ieumson.domain.member.controller.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

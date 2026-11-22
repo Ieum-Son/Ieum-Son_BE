@@ -1,6 +1,6 @@
-package org.gh7035.ieumson.domain.member.domain.repository;
+package org.gh7035.ieumson.domain.member.repository;
 
-import org.gh7035.ieumson.domain.member.domain.Member;
+import org.gh7035.ieumson.domain.member.model.Member;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

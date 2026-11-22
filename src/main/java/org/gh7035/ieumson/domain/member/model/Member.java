@@ -1,8 +1,8 @@
-package org.gh7035.ieumson.domain.member.domain;
+package org.gh7035.ieumson.domain.member.model;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.gh7035.ieumson.domain.member.domain.enums.Role;
+import org.gh7035.ieumson.domain.member.model.enums.Role;
 import org.gh7035.ieumson.global.entity.BaseEntity;
 import org.hibernate.annotations.SQLRestriction;
 

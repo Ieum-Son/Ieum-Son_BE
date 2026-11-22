@@ -1,8 +1,8 @@
 package org.gh7035.ieumson.global.security.auth;
 
 import lombok.RequiredArgsConstructor;
-import org.gh7035.ieumson.domain.member.domain.Member;
-import org.gh7035.ieumson.domain.member.domain.repository.MemberRepository;
+import org.gh7035.ieumson.domain.member.model.Member;
+import org.gh7035.ieumson.domain.member.repository.MemberRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

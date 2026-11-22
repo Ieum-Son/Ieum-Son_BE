@@ -1,14 +1,15 @@
-package org.gh7035.ieumson.domain.member.presentation;
+package org.gh7035.ieumson.domain.member.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.gh7035.ieumson.domain.member.presentation.dto.request.UpdateSettingsRequest;
-import org.gh7035.ieumson.domain.member.presentation.dto.response.ProfileResponse;
-import org.gh7035.ieumson.domain.member.presentation.dto.response.SettingsResponse;
-import org.gh7035.ieumson.domain.member.service.GetProfileService;
-import org.gh7035.ieumson.domain.member.service.MemberSettingsService;
+import org.gh7035.ieumson.domain.member.controller.dto.ProfileResponse;
+import org.gh7035.ieumson.domain.member.controller.dto.SettingsResponse;
+import org.gh7035.ieumson.domain.member.controller.dto.UpdateSettingsRequest;
+import org.gh7035.ieumson.domain.member.usecase.GetMemberSettingsUsecase;
+import org.gh7035.ieumson.domain.member.usecase.GetProfileUsecase;
+import org.gh7035.ieumson.domain.member.usecase.UpdateMemberSettingsUsecase;
 import org.gh7035.ieumson.global.security.auth.CustomUserDetails;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -25,21 +26,22 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class MemberController {
 
-    private final GetProfileService getProfileService;
-    private final MemberSettingsService memberSettingsService;
+    private final GetProfileUsecase getProfileUsecase;
+    private final GetMemberSettingsUsecase getMemberSettingsUsecase;
+    private final UpdateMemberSettingsUsecase updateMemberSettingsUsecase;
 
     @Operation(summary = "내 정보 조회", description = "프로필 사진, 이름, 이메일, 금조각, 스트릭. FUNC-007-09")
     @GetMapping("/me")
     @ResponseStatus(HttpStatus.OK)
     public ProfileResponse getMe(@AuthenticationPrincipal CustomUserDetails userDetails) {
-        return getProfileService.execute(userDetails);
+        return getProfileUsecase.execute(userDetails);
     }
 
     @Operation(summary = "설정 조회", description = "다크모드, 학습 알림. FUNC-007-01, FUNC-007-04")
     @GetMapping("/me/settings")
     @ResponseStatus(HttpStatus.OK)
     public SettingsResponse getSettings(@AuthenticationPrincipal CustomUserDetails userDetails) {
-        return memberSettingsService.get(userDetails);
+        return getMemberSettingsUsecase.execute(userDetails);
     }
 
     @Operation(summary = "설정 변경", description = "전달한 필드만 변경한다. FUNC-007-01, FUNC-007-04")
@@ -49,6 +51,6 @@ public class MemberController {
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @RequestBody @Valid UpdateSettingsRequest request
     ) {
-        return memberSettingsService.update(userDetails, request);
+        return updateMemberSettingsUsecase.execute(userDetails, request);
     }
 }
