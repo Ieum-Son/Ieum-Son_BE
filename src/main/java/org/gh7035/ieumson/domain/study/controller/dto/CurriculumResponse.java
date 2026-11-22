@@ -1,4 +1,4 @@
-package org.gh7035.ieumson.domain.study.presentation.dto.response;
+package org.gh7035.ieumson.domain.study.controller.dto;
 
 import java.util.List;
 

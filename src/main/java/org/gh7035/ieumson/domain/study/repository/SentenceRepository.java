@@ -1,7 +1,7 @@
-package org.gh7035.ieumson.domain.study.domain.repository;
+package org.gh7035.ieumson.domain.study.repository;
 
-import org.gh7035.ieumson.domain.study.domain.Lesson;
-import org.gh7035.ieumson.domain.study.domain.Sentence;
+import org.gh7035.ieumson.domain.study.model.Lesson;
+import org.gh7035.ieumson.domain.study.model.Sentence;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

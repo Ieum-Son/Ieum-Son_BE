@@ -1,4 +1,4 @@
-package org.gh7035.ieumson.domain.study.domain;
+package org.gh7035.ieumson.domain.study.model;
 
 import jakarta.persistence.*;
 import lombok.*;
