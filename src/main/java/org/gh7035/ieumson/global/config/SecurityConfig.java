@@ -1,10 +1,11 @@
-package org.gh7035.ieumson.global.security.config;
+package org.gh7035.ieumson.global.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.gh7035.ieumson.global.error.ErrorResponse;
-import org.gh7035.ieumson.global.error.GlobalExceptionFilter;
+import org.gh7035.ieumson.global.exception.ErrorResponse;
+import org.gh7035.ieumson.global.exception.GlobalErrorCode;
+import org.gh7035.ieumson.global.exception.GlobalExceptionFilter;
 import org.gh7035.ieumson.global.security.jwt.JwtTokenFilter;
 import org.gh7035.ieumson.global.security.jwt.JwtTokenProvider;
 import org.springframework.context.annotation.Bean;
@@ -74,14 +75,14 @@ public class SecurityConfig {
                             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                             response.setContentType("application/json;charset=UTF-8");
                             response.getWriter().write(
-                                    objectMapper.writeValueAsString(new ErrorResponse("인증이 필요합니다."))
+                                    objectMapper.writeValueAsString(ErrorResponse.of(GlobalErrorCode.UNAUTHORIZED))
                             );
                         })
                         .accessDeniedHandler((request, response, e) -> {
                             response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                             response.setContentType("application/json;charset=UTF-8");
                             response.getWriter().write(
-                                    objectMapper.writeValueAsString(new ErrorResponse("접근 권한이 없습니다."))
+                                    objectMapper.writeValueAsString(ErrorResponse.of(GlobalErrorCode.FORBIDDEN))
                             );
                         })
                 )

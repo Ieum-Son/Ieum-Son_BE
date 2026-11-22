@@ -1,8 +1,8 @@
 package org.gh7035.ieumson.infrastructure.s3;
 
 import lombok.RequiredArgsConstructor;
-import org.gh7035.ieumson.global.error.exception.ErrorCode;
-import org.gh7035.ieumson.global.error.exception.IeumException;
+import org.gh7035.ieumson.global.exception.GlobalErrorCode;
+import org.gh7035.ieumson.global.exception.BusinessException;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -49,7 +49,7 @@ public class S3FileUploader {
                     RequestBody.fromInputStream(file.getInputStream(), file.getSize())
             );
         } catch (IOException | S3Exception e) {
-            throw new IeumException(ErrorCode.PROFILE_IMAGE_UPLOAD_FAILED, e);
+            throw new BusinessException(GlobalErrorCode.PROFILE_IMAGE_UPLOAD_FAILED, e);
         }
 
         return buildObjectUrl(key);
@@ -82,12 +82,12 @@ public class S3FileUploader {
 
     private void validateImage(MultipartFile file) {
         if (file == null || file.isEmpty()) {
-            throw new IeumException(ErrorCode.PROFILE_IMAGE_REQUIRED);
+            throw new BusinessException(GlobalErrorCode.PROFILE_IMAGE_REQUIRED);
         }
 
         String contentType = file.getContentType();
         if (contentType == null || !ALLOWED_CONTENT_TYPES.contains(contentType.toLowerCase())) {
-            throw new IeumException(ErrorCode.INVALID_PROFILE_IMAGE_TYPE);
+            throw new BusinessException(GlobalErrorCode.INVALID_PROFILE_IMAGE_TYPE);
         }
     }
 

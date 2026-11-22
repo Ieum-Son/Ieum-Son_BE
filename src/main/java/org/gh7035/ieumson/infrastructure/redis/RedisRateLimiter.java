@@ -1,8 +1,8 @@
 package org.gh7035.ieumson.infrastructure.redis;
 
 import lombok.RequiredArgsConstructor;
-import org.gh7035.ieumson.global.error.exception.ErrorCode;
-import org.gh7035.ieumson.global.error.exception.IeumException;
+import org.gh7035.ieumson.global.exception.GlobalErrorCode;
+import org.gh7035.ieumson.global.exception.BusinessException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.stereotype.Component;
@@ -42,7 +42,7 @@ public class RedisRateLimiter {
             throw new IllegalStateException("Redis rate limit script returned no result");
         }
         if (allowed == 0L) {
-            throw new IeumException(ErrorCode.AUTH_REQUEST_RATE_LIMITED);
+            throw new BusinessException(GlobalErrorCode.AUTH_REQUEST_RATE_LIMITED);
         }
     }
 }

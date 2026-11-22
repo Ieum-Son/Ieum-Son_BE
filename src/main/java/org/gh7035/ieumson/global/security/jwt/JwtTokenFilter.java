@@ -5,7 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.gh7035.ieumson.global.error.exception.IeumException;
+import org.gh7035.ieumson.global.exception.BusinessException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -51,7 +51,7 @@ public class JwtTokenFilter extends OncePerRequestFilter {
             try {
                 Authentication authentication = jwtTokenProvider.getAuthentication(token);
                 SecurityContextHolder.getContext().setAuthentication(authentication);
-            } catch (IeumException | IllegalArgumentException | UsernameNotFoundException ignored) {
+            } catch (BusinessException | IllegalArgumentException | UsernameNotFoundException ignored) {
                 SecurityContextHolder.clearContext();
             }
         }
